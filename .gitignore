@@ -1,0 +1,36 @@
+# Node dependencies
+node_modules/
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+
+# Build and log files
+dist/
+build/
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.tmp
+*.bak
+
+# Coverage / testing
+coverage/
+.nyc_output/
+
+# Temporary data files
+*.local
+*.cache
