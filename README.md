@@ -64,7 +64,7 @@ AI: Refund processed successfully ✅
 ---
 ### **Here’s how GentRai works in action**
 
-![GentRai CLI Demo](./public/GenRaiSendMail.png)
+![GentRai CLI Demo](./public/GenRai.png)
 ---
 ### **Refund Confirmation mail**
 ![GentRai CLI Demo](public/GenRaiMail.png)
