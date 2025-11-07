@@ -12,22 +12,65 @@ export class Tools {
   });
 
   // TOOL 2: Refund
+  // static refund = tool(
+  //   ({ emails }) => {
+  //     // Simulate backend refund logic
+  //     return `Refund processed for: ${emails.join(", ")}`;
+  //   },
+  //   {
+  //     name: "refund",
+  //     description: "Process refunds for provided email addresses.",
+  //     // systemPrompt:SYSTEM_PROMPT,
+  //     schema: z.object({
+  //       emails: z
+  //         .array(z.string())
+  //         .describe("List of email addresses that requested refunds."),
+  //     }),
+  //   }
+  // );
+  // TOOL 2: Refund
   static refund = tool(
-    ({ emails }) => {
-      // Simulate backend refund logic
-      return `Refund processed for: ${emails.join(", ")}`;
+    async ({ emails }) => {
+      try {
+        // Simulate refund processing logic
+        const subject = "Refund Processed Successfully";
+        const html = `
+        <h2>Refund Confirmation</h2>
+        <p>Hello,</p>
+        <p>Your refund request has been processed successfully.</p>
+        <p>Thank you for your patience!</p>
+        <br/>
+        <strong>GentRai Assistant</strong>
+      `;
+
+        // Send refund confirmation to each email
+        for (const to of emails) {
+          await Configs.mailer.sendMail({
+            from: process.env.SMTP_USER,
+            to,
+            subject,
+            html,
+          });
+        }
+
+        return `Refund emails sent successfully to: ${emails.join(", ")}`;
+      } catch (error) {
+        console.error("Refund mail error:", error);
+        return `Failed to send refund emails: ${error.message}`;
+      }
     },
     {
       name: "refund",
-      description: "Process refunds for provided email addresses.",
-      // systemPrompt:SYSTEM_PROMPT,
+      description:
+        "Process refunds for provided email addresses and notify users by email.",
       schema: z.object({
         emails: z
-          .array(z.string())
+          .array(z.string().email())
           .describe("List of email addresses that requested refunds."),
       }),
     }
   );
+
   // 🌤️ TOOL 3: Weather
   static getWeatherTool = tool(
     async ({ city }) => {

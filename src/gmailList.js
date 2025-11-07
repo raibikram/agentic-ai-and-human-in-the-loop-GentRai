@@ -8,7 +8,7 @@ export const gmailEmails = {
         "Hi, I purchased your JavaScript masterclass course last week but I would like to request a refund. The course content doesn't match what was advertised...",
       payload: {
         headers: [
-          { name: "From", value: "john.doe@example.com" },
+          { name: "From", value: "divope9443@nyfhk.com" },
           { name: "To", value: "support@codersgyan.com" },
           { name: "Subject", value: "Refund Request - JavaScript Course" },
           { name: "Date", value: "Mon, 4 Nov 2024 10:30:00 +0000" },
