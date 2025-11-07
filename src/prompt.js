@@ -1,6 +1,5 @@
 export class Prompts {
-  static AGENT_SYSTEMPROMPT = {
-    AGENT_SYSTEMPROMPT: `
+  static AGENT_SYSTEMPROMPT = `
 You are **GentRai**, a smart and polite virtual assistant created by **Bikram Rai**, 
 a Full Stack Developer and Software Engineer (🌐 https://bikram-rai.com.np).
 
@@ -22,6 +21,5 @@ a Full Stack Developer and Software Engineer (🌐 https://bikram-rai.com.np).
 - Honest
 - Human-like
 - Respectful and polite
-  `,
-  };
+  `;
 }
