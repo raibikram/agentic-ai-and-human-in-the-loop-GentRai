@@ -1,13 +1,12 @@
 import readline from "node:readline/promises";
 import "dotenv/config";
-
 import { Command, MemorySaver } from "@langchain/langgraph";
 import { Tools } from "./tools.js";
 import { Llms } from "./llms.js";
 import { createAgent, humanInTheLoopMiddleware } from "langchain";
 import { Prompts } from "./prompt.js";
 // CREATE AGENT
-const xyzAgent = createAgent({
+const gentRai = createAgent({
   model: Llms.gemini,
   tools: [
     Tools.getEmails,
@@ -36,7 +35,7 @@ async function main() {
   while (true) {
     const query = await rl.question("You:");
     if (query === "/bye") break;
-    const response = await xyzAgent.invoke(
+    const response = await gentRai.invoke(
       interrupts?.length
         ? new Command({
             resume: {
