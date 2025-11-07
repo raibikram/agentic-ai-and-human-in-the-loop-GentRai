@@ -64,11 +64,13 @@ AI: Refund processed successfully ✅
 ---
 ### **Here’s how GentRai works in action**
 
-![GentRai CLI Demo](./public/GenRai.png)
+![GentRai CLI Demo](./public/GenRaiSendMail.png)
 ---
 ### **Refund Confirmation mail**
 ![GentRai CLI Demo](public/GenRaiMail.png)
 
+### **weather and web search**
+![GentRai CLI Demo](./public/GenRai.png)
 ---
 
 ### 📂 **Project Structure**
