@@ -1,13 +1,14 @@
 import readline from "node:readline/promises";
 import "dotenv/config";
 import { Command, MemorySaver } from "@langchain/langgraph";
-import { Tools } from "./tools.js";
-import { Llms } from "./llms.js";
 import { createAgent, humanInTheLoopMiddleware } from "langchain";
-import { Prompts } from "./prompt.js";
+import { GetWeatherResultSchema } from "./schema/weatherSchema.js";
+import { Tools } from "./tools/tools.js";
+import { Prompts } from "./utils/prompt.js";
+import { LLMS } from "./config/llms.js";
 // CREATE AGENT
 const gentRai = createAgent({
-  model: Llms.gemini,
+  model: LLMS.gemini,
   tools: [
     Tools.getEmails,
     Tools.refund,

@@ -1,8 +1,10 @@
 import { tool } from "langchain";
-import { gmailEmails } from "./gmailList.js";
 import axios from "axios";
 import z from "zod";
-import { Configs } from "./config.js";
+
+import { GetWeatherResultSchema } from "../schema/weatherSchema.js";
+import { gmailEmails } from "../utils/gmailList.js";
+import { Configs } from "../config/mail.config.js";
 
 export class Tools {
   // TOOL 1: Fetch emails
@@ -88,6 +90,7 @@ export class Tools {
       schema: z.object({
         city: z.string().describe("Name of the city to get weather for."),
       }),
+    
     }
   );
 
