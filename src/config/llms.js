@@ -1,6 +1,7 @@
+import "dotenv/config"
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { ChatGroq } from "@langchain/groq";
-export class Llms {
+export class LLMS {
   // qroq
   static groq = new ChatGroq({
     model: process.env.GROQ_GPT_MODEL,
